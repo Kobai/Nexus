@@ -4,6 +4,7 @@
 
 /* Design tokens — space-separated RGB channels so Tailwind alpha modifiers work. */
 :root {
+  --cafe-canvas: 221 213 205;
   --cafe-primary: 93 68 50;
   --cafe-secondary: 233 227 221;
   --cafe-surface: 249 247 245;
@@ -29,6 +30,7 @@
 
 /* Espresso */
 :root.dark {
+  --cafe-canvas: 18 13 10;
   --cafe-primary: 214 178 146;
   --cafe-secondary: 38 29 23;
   --cafe-surface: 28 21 17;
@@ -62,7 +64,7 @@ html, body, #root {
   height: 100%;
   width: 100%;
   overflow: hidden;
-  background: rgb(var(--cafe-surface));
+  background: rgb(var(--cafe-canvas));
   color: rgb(var(--cafe-text));
   font-family: 'Poppins', system-ui, sans-serif;
   line-height: 1.5;
@@ -114,7 +116,7 @@ textarea:focus-visible {
 }
 ::-webkit-scrollbar-thumb {
   background: transparent;
-  border-radius: 4px;
+  border-radius: 999px;
   border: 2px solid transparent;
   background-clip: padding-box;
   transition: background-color 200ms;
@@ -124,6 +126,11 @@ textarea:focus-visible {
 }
 ::-webkit-scrollbar-thumb:hover {
   background-color: rgb(var(--cafe-muted));
+}
+
+/* Bubbly press feedback */
+button:not(:disabled):active {
+  transform: scale(0.96);
 }
 
 /* Section label typography */
@@ -137,7 +144,7 @@ textarea:focus-visible {
 
 /* Skeleton shimmer */
 .skeleton {
-  border-radius: 6px;
+  border-radius: 10px;
   background: linear-gradient(
     90deg,
     rgb(var(--cafe-hover)) 25%,
@@ -160,7 +167,7 @@ textarea:focus-visible {
   background: rgb(var(--cafe-hover));
   border: 1px solid rgb(var(--cafe-border));
   border-bottom-width: 2px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 /* Drag region for the overlay title bar */

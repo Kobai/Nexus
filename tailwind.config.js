@@ -5,8 +5,14 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
+      // Bubbly: every radius step is rounder than Tailwind's default.
+      borderRadius: {
+        sm: '6px', DEFAULT: '8px', md: '10px', lg: '14px',
+        xl: '18px', '2xl': '22px', '3xl': '28px',
+      },
       colors: {
         cafe: {
+          canvas: c('canvas'),
           primary: c('primary'),
           secondary: c('secondary'),
           surface: c('surface'),
@@ -63,10 +69,10 @@ export default {
       animation: {
         blink: 'blink 1s step-start infinite',
         'fade-in': 'fade-in 150ms ease-out',
-        'scale-in': 'scale-in 180ms cubic-bezier(0.16, 1, 0.3, 1)',
+        'scale-in': 'scale-in 260ms cubic-bezier(0.34, 1.56, 0.64, 1)',
         'slide-in-right': 'slide-in-right 200ms cubic-bezier(0.16, 1, 0.3, 1)',
         'slide-up': 'slide-up 200ms cubic-bezier(0.16, 1, 0.3, 1)',
-        'tab-in': 'tab-in 160ms ease-out',
+        'tab-in': 'tab-in 260ms cubic-bezier(0.34, 1.56, 0.64, 1)',
         shimmer: 'shimmer 1.6s linear infinite',
         'status-pulse': 'status-pulse 1.6s ease-out infinite',
       },

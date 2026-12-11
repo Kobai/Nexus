@@ -76,10 +76,10 @@ function SessionItem({ session }: { session: Session; projectId?: string }) {
         style={style}
         {...attributes}
         {...listeners}
-        className={`flex items-center gap-2 pl-2.5 pr-2 py-1 mx-1 my-0.5 rounded-md cursor-pointer text-xs transition-all duration-150 group border-l-2 ${
+        className={`flex items-center gap-2 pl-3 pr-2 py-1.5 mx-1 my-0.5 rounded-xl cursor-pointer text-xs transition-all duration-150 group ${
           isActive
-            ? 'bg-cafe-primary/10 border-cafe-primary text-cafe-primary font-semibold'
-            : 'border-transparent text-cafe-muted hover:text-cafe-text hover:bg-cafe-hover'
+            ? 'bg-cafe-primary/15 text-cafe-primary font-semibold'
+            : 'text-cafe-muted hover:text-cafe-text hover:bg-cafe-hover'
         }`}
         onClick={() => setActiveSession(session.id)}
       >
@@ -326,14 +326,13 @@ export function Sidebar() {
 
   return (
     <div
-      className="flex-shrink-0 bg-cafe-secondary border-r border-cafe-border shadow-cafe-sm flex flex-col relative z-10 transition-[width] duration-200 ease-out"
+      className="flex-shrink-0 relative z-10 transition-[width] duration-200 ease-out"
       style={{ width: effectiveWidth, transitionDuration: dragging ? '0ms' : undefined }}
     >
-      {/* Title bar drag strip (traffic lights sit over this on macOS) */}
-      <div data-tauri-drag-region className="h-7 shrink-0" />
+      <div className="h-full flex flex-col overflow-hidden bg-cafe-secondary border border-cafe-border rounded-2xl shadow-cafe-sm">
 
       {/* Header */}
-      <div className="flex items-center justify-between px-3 pb-2.5 pt-1 border-b border-cafe-border">
+      <div className="flex items-center justify-between px-3 py-2.5 border-b border-cafe-border">
         {!collapsed && <span className="label-caps !text-cafe-primary">Projects</span>}
         <button
           onClick={() => setCollapsed((c) => !c)}
@@ -388,12 +387,13 @@ export function Sidebar() {
 
       {/* Update Checker */}
       <UpdateButton collapsed={collapsed} />
+      </div>
 
       {/* Resize handle */}
       {!collapsed && (
         <div
           onMouseDown={startResize}
-          className={`absolute -right-0.5 top-0 bottom-0 w-1 cursor-col-resize transition-colors hover:bg-cafe-primary/40 ${
+          className={`absolute -right-2 top-0 bottom-0 w-2 cursor-col-resize transition-colors hover:bg-cafe-primary/40 ${
             dragging ? 'bg-cafe-primary/60' : ''
           }`}
           style={{ userSelect: 'none' }}
