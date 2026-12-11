@@ -105,7 +105,8 @@ export default function App() {
   }, []);
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-cafe-surface">
+    <div data-tauri-drag-region
+      className="flex h-screen w-screen gap-2 px-2 pb-2 pt-[34px] overflow-hidden bg-cafe-canvas">
       <Sidebar />
       <MainWindow />
       <RightSidebar />

@@ -62,7 +62,7 @@ export function MainWindow() {
   const hasAnySessions = Object.values(allTabs).some((tabs) => tabs.length > 0);
 
   return (
-    <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
+    <div className="flex-1 flex flex-col min-h-0 min-w-0 overflow-hidden rounded-2xl border border-cafe-border bg-cafe-surface shadow-cafe-sm">
       {activeSessionId && <TabBar sessionId={activeSessionId} />}
 
       <div className="flex-1 relative min-h-0">

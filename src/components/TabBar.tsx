@@ -61,17 +61,12 @@ function TabItem({ tab, isActive, needsAttention, running, index, onActivate, on
       {...listeners}
       onClick={onActivate}
       title={index < 9 ? `${tab.title}  (⌘${index + 1})` : tab.title}
-      className={`group relative flex items-center gap-2 px-4 py-2 mt-1.5 text-xs font-medium select-none cursor-pointer rounded-t-lg transition-all duration-150 whitespace-nowrap animate-tab-in ${
+      className={`group relative flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium select-none cursor-pointer rounded-full transition-all duration-150 whitespace-nowrap animate-tab-in ${
         isActive
-          ? 'bg-cafe-surface text-cafe-primary font-semibold shadow-cafe-sm -mb-px z-10'
+          ? 'bg-cafe-surface text-cafe-primary font-semibold shadow-cafe-sm ring-1 ring-cafe-primary/30'
           : 'text-cafe-muted hover:text-cafe-text hover:bg-cafe-hover'
       }`}
     >
-      <span
-        className={`absolute left-2 right-2 top-0 h-[2px] rounded-full bg-cafe-primary origin-center transition-transform duration-200 ${
-          isActive ? 'scale-x-100' : 'scale-x-0'
-        }`}
-      />
       <StatusDot status={statusOf(needsAttention, running)} />
       {editing ? (
         <input
@@ -93,7 +88,7 @@ function TabItem({ tab, isActive, needsAttention, running, index, onActivate, on
       <button
         onPointerDown={(e) => e.stopPropagation()}
         onClick={(e) => { e.stopPropagation(); onClose(); }}
-        className={`ml-0.5 p-0.5 rounded leading-none transition-all hover:bg-cafe-danger/10 hover:text-cafe-danger ${
+        className={`ml-0.5 p-0.5 rounded-full leading-none transition-all hover:bg-cafe-danger/10 hover:text-cafe-danger ${
           isActive ? 'text-cafe-muted' : 'text-transparent group-hover:text-cafe-muted'
         }`}
         title="Close tab (⌘W)"
@@ -169,7 +164,7 @@ export function TabBar({ sessionId }: Props) {
       ref={scrollRef}
       onScroll={updateFade}
       data-tauri-drag-region
-      className="flex items-end gap-0.5 px-1 bg-cafe-secondary border-b border-cafe-border overflow-x-auto shrink-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      className="flex items-end gap-1 px-2 py-1.5 bg-cafe-secondary border-b border-cafe-border overflow-x-auto shrink-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       style={{
         maskImage: `linear-gradient(to right, ${fade.left ? 'transparent, #000 24px' : '#000, #000'}, ${fade.right ? '#000 calc(100% - 24px), transparent' : '#000, #000'})`,
         WebkitMaskImage: `linear-gradient(to right, ${fade.left ? 'transparent, #000 24px' : '#000, #000'}, ${fade.right ? '#000 calc(100% - 24px), transparent' : '#000, #000'})`,
@@ -194,7 +189,7 @@ export function TabBar({ sessionId }: Props) {
       </DndContext>
       <button
         onClick={handleAddTab}
-        className="p-2 mb-0.5 rounded-md text-cafe-muted hover:text-cafe-primary hover:bg-cafe-hover transition-colors"
+        className="p-2 rounded-full text-cafe-muted hover:text-cafe-primary hover:bg-cafe-hover transition-colors"
         title="New tab (⌘T)"
       >
         <Plus size={14} />

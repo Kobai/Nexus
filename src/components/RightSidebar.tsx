@@ -23,13 +23,12 @@ function IconButton({ icon: Icon, active, onClick, title }: IconButtonProps) {
     <button
       onClick={onClick}
       title={title}
-      className={`relative w-8 h-8 flex items-center justify-center rounded-md transition-all duration-150 ${
+      className={`relative w-8 h-8 flex items-center justify-center rounded-xl transition-all duration-150 ${
         active
           ? 'text-cafe-primary bg-cafe-active shadow-cafe-sm'
           : 'text-cafe-muted hover:text-cafe-primary hover:bg-cafe-hover'
       }`}
     >
-      {active && <span className="absolute -left-2 top-1.5 bottom-1.5 w-0.5 rounded-full bg-cafe-primary" />}
       <Icon size={15} />
     </button>
   );
@@ -92,11 +91,11 @@ export function RightSidebar() {
   const expanded = activePanel !== null && activeProjectId !== null;
 
   return (
-    <div className="flex h-full border-l border-cafe-border shrink-0">
+    <div className="flex h-full shrink-0">
       {/* Content panel */}
       <div
         ref={panelRef}
-        className="overflow-hidden transition-[width] duration-200 relative flex"
+        className={`overflow-hidden transition-[width] duration-200 relative flex ${expanded ? 'pr-2' : ''}`}
         style={{ width: expanded ? panelWidth : 0 }}
       >
         {/* Drag handle */}
@@ -110,7 +109,7 @@ export function RightSidebar() {
             }`} />
           </div>
         )}
-        <div key={activePanel ?? 'none'} className="flex-1 overflow-hidden animate-slide-in-right">
+        <div key={activePanel ?? 'none'} className="flex-1 min-w-0 overflow-hidden rounded-2xl border border-cafe-border animate-slide-in-right">
           {activeProjectId && activePanel === 'git' && (
             <GitDiffPanel projectId={activeProjectId} />
           )}
@@ -124,7 +123,7 @@ export function RightSidebar() {
       </div>
 
       {/* Icon rail */}
-      <div className="w-12 flex flex-col items-center pt-3 gap-2 bg-cafe-secondary border-l border-cafe-border shrink-0">
+      <div className="w-12 flex flex-col items-center pt-3 gap-2 bg-cafe-secondary border border-cafe-border rounded-2xl shadow-cafe-sm shrink-0">
         <IconButton
           icon={GitBranch}
           active={activePanel === 'git'}
